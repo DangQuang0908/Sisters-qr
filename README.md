@@ -57,8 +57,22 @@ Nếu Google Maps lỗi / hết hạn mức, web tự quay về cách cho khách
 ## Đưa lên Vercel
 Upload cả thư mục lên GitHub repo → Import vào Vercel (Framework: **Other**, không cần build). Sau đó vào admin → **Mã QR bàn** → dán link Vercel thật → In tất cả.
 
-## POS365
-POS365 chưa công khai API. Đã chừa sẵn `api/pos365.js` – khi POS365 cấp API key + tài liệu thì điền vào và bật trong Cài đặt.
+## POS365 – tự tạo hoá đơn khi thanh toán
+Web đăng nhập vào POS365 bằng một tài khoản của quán rồi tạo hoá đơn qua API của POS365.
+1. Trong POS365, nên tạo **1 tài khoản nhân viên riêng** cho web (vd: `web`), có quyền bán hàng.
+2. Vercel → project → **Settings → Environment Variables**, thêm:
+   - `POS365_URL` = địa chỉ POS365 của quán, vd `https://sisters.pos365.vn`
+   - `POS365_USER` = tên đăng nhập
+   - `POS365_PASS` = mật khẩu
+   rồi vào **Deployments → Redeploy**.
+3. Admin → Cài đặt → **Kiểm tra kết nối POS365**. Thấy ✅ và số món là được.
+4. **Tên món phải giống tên trên POS365.** Món có size (pizza M/L…) sẽ tìm "Tên + size" (vd `Margherita L`). Nếu tên khác, điền **Mã POS** (mã hàng trên POS365) cho món đó trong admin → Thực đơn → Lưu.
+5. Bật **Gửi đơn sang POS365** → Lưu cài đặt.
+
+Từ đó, mỗi lần bấm **Đã thanh toán** (theo bàn hoặc theo đơn), hoá đơn tự lên POS365 và đơn trên web hiện `POS365 ✓ mã hoá đơn`. Lỗi (vd thiếu món) thì hiện `POS365 lỗi` + lý do, sửa xong bấm **Gửi POS365** để gửi lại. Mỗi đơn chỉ gửi 1 lần.
+
+Tuỳ chọn: `POS365_ROOMS` = `{"A1":101,"A2":102}` để gắn đúng bàn bên POS365 (Id phòng/bàn lấy trong POS365); `POS365_STATUS` = trạng thái hoá đơn (mặc định 2 theo tài liệu POS365).
+Mật khẩu POS365 chỉ nằm trên server Vercel, không lộ ra trang web.
 
 ## Sửa thực đơn
 Sửa nhanh trong admin → Thực đơn (giá, tên, hết món, thêm/xoá). Muốn sửa tuỳ chọn (sốt, size, độ chín…) thì sửa `js/menu-data.js` rồi bấm "Khôi phục menu gốc".
