@@ -7,7 +7,23 @@ let filter = 'all';
 let sound = true;
 let seen = null; // id đơn đã thấy (để báo đơn mới)
 
-$('#start').onclick = () => { C.unlockAudio(); $('#gate').remove(); };
+let kitchenPin = C.DEFAULT_SETTINGS.kitchenPin;
+let started = false;
+const saved = () => { try { return localStorage.getItem('st_kitchen_pin'); } catch (e) { return null; } };
+$('#start').onclick = () => {
+  const v = $('#kpin').value.trim();
+  if (v !== String(kitchenPin) && saved() !== String(kitchenPin)) { C.toast('Sai mã PIN bếp'); $('#kpin').value = ''; return; }
+  try { localStorage.setItem('st_kitchen_pin', String(kitchenPin)); } catch (e) {}
+  C.unlockAudio(); started = true; $('#gate').remove(); render();
+};
+$('#kpin').onkeydown = (e) => { if (e.key === 'Enter') $('#start').click(); };
+store.watchSettings((s) => {
+  kitchenPin = (s && s.kitchenPin) || C.DEFAULT_SETTINGS.kitchenPin;
+  // máy đã nhập đúng PIN trước đây: chỉ cần bấm "Bắt đầu ca làm"
+  const ok = saved() === String(kitchenPin);
+  $('#kpin') && ($('#kpin').style.display = ok ? 'none' : 'block');
+  if (!ok && started) location.reload(); // admin đổi PIN -> bắt nhập lại
+});
 $('#sound').onclick = () => { sound = !sound; $('#sound').textContent = '🔔 Âm thanh: ' + (sound ? 'bật' : 'tắt'); if (sound) C.beep(1); };
 $('#fs').onclick = () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); };
 $('#kfilter').querySelectorAll('button').forEach((b) => b.onclick = () => {
@@ -54,6 +70,7 @@ function card(o) {
 }
 
 function render() {
+  if (!started) { ['new', 'cooking', 'ready'].forEach((st) => { $('#c-' + st).innerHTML = ''; $('#n-' + st).textContent = '–'; }); return; }
   const active = orders.filter((o) => ['new', 'cooking', 'ready'].includes(o.status) && (filter === 'all' || o.type === filter))
     .sort((a, b) => a.createdAt - b.createdAt);
   for (const st of ['new', 'cooking', 'ready']) {

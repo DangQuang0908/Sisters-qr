@@ -376,6 +376,8 @@ function renderSettings() {
       <div><label class="f">Giảm giá pizza khi tới lấy (%)</label><input type="number" id="s_disc" min="0" max="100" value="${s.pickupPizzaDiscount}"></div>
       <div><label class="f">Bán kính giao tối đa (km)</label><input type="number" id="s_km" min="1" max="20" step="0.5" value="${s.maxShipKm}"></div>
       <div><label class="f">Mã PIN admin</label><input type="text" id="s_pin" value="${C.esc(s.pin)}" maxlength="8"></div>
+      <div><label class="f">Mã PIN bếp</label><input type="text" id="s_kpin" value="${C.esc(s.kitchenPin)}" maxlength="8">
+        <p class="muted" style="font-size:12px;margin:6px 0 0">Đổi PIN bếp thì mọi máy bếp phải nhập lại.</p></div>
       <div><label class="f">Đồng bộ POS365</label>
         <label style="display:flex;gap:10px;align-items:center;margin-top:8px"><label class="switch"><input type="checkbox" id="s_pos" ${s.pos365Enabled ? 'checked' : ''}><span></span></label> Gửi đơn sang POS365</label>
         <p class="muted" style="font-size:12px;margin:6px 0 0">Chỉ bật khi đã có API từ POS365 và cấu hình file <code>api/pos365.js</code> trên Vercel.</p></div>
@@ -402,11 +404,13 @@ function renderSettings() {
   $('#s_save').onclick = async () => {
     const num = (id) => ($(id).value === '' ? null : +$(id).value);
     const pin = $('#s_pin').value.trim();
-    if (pin.length < 4) return C.toast('PIN tối thiểu 4 ký tự');
+    const kpin = $('#s_kpin').value.trim();
+    if (pin.length < 4 || kpin.length < 4) return C.toast('PIN tối thiểu 4 ký tự');
+    if (pin === kpin) return C.toast('PIN bếp phải khác PIN admin');
     await store.saveSettings({
       ...S.settings, name: $('#s_name').value.trim(), phone: $('#s_phone').value.trim(), address: $('#s_address').value.trim(),
       lat: num('#s_lat'), lng: num('#s_lng'), pickupPizzaDiscount: +$('#s_disc').value || 0, maxShipKm: +$('#s_km').value || 5,
-      pin, pos365Enabled: $('#s_pos').checked,
+      pin, kitchenPin: kpin, pos365Enabled: $('#s_pos').checked,
     });
     C.toast('Đã lưu cài đặt');
   };

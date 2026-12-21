@@ -15,6 +15,7 @@ export const DEFAULT_SETTINGS = {
   lat: null,
   lng: null,
   pin: '1234',
+  kitchenPin: '1111',
   pickupPizzaDiscount: 10, // % giảm tổng tiền pizza khi tới lấy
   maxShipKm: 5,
   pos365Enabled: false,
