@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3d0811" />
+  <title>Bếp – Sisters Tavern & Pizzeria</title>
+  <meta name="claude:search" content="Màn hình bếp (kitchen display) của nhà hàng: đơn mới kêu chuông, bếp bấm nhận đơn với thời gian dự kiến 5 đến 30 phút, chuyển sang đang làm và xong món. Nền tối, ba cột." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="kitchen">
+  <div class="kbar">
+    <h1>🔥 Bếp · Sisters</h1>
+    <div class="kfilter" id="kfilter">
+      <button data-f="all" class="on">Tất cả</button>
+      <button data-f="dine">Tại quán</button>
+      <button data-f="ship">Ship</button>
+      <button data-f="pickup">Tới lấy</button>
+    </div>
+    <button class="btn light sm" id="sound">🔔 Âm thanh: bật</button>
+    <button class="btn light sm" id="fs">⛶</button>
+    <div class="clock" id="clock"></div>
+  </div>
+  <div class="kcols">
+    <div class="kcol new"><h2>Chờ nhận đơn <span class="n" id="n-new">0</span></h2><div id="c-new"></div></div>
+    <div class="kcol cooking"><h2>Đang làm <span class="n" id="n-cooking">0</span></h2><div id="c-cooking"></div></div>
+    <div class="kcol ready"><h2>Xong – chờ mang ra <span class="n" id="n-ready">0</span></h2><div id="c-ready"></div></div>
+  </div>
+  <div class="soundgate" id="gate">
+    <div>
+      <h2 style="font-size:30px">Màn hình bếp</h2>
+      <p style="opacity:.75">Bấm để bắt đầu và cho phép tiếng báo đơn mới</p>
+      <button class="btn gold" id="start">Bắt đầu ca làm</button>
+    </div>
+  </div>
+  <script type="module" src="js/kitchen.js"></script>
+</body>
+</html>

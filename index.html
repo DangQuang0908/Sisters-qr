@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#3d0811" />
+  <title>Sisters Tavern & Pizzeria – Gọi món</title>
+  <meta name="claude:search" content="Trang gọi món của nhà hàng Sisters Tavern & Pizzeria. Khách quét mã QR ở bàn hoặc chọn giao hàng, tới lấy, rồi chọn pizza, pasta, bít tết, đồ uống và gửi đơn cho bếp. Giao diện đỏ đô, theo dõi trạng thái món và thời gian chờ." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">S</div>
+      <div>
+        <h1>Sisters</h1>
+        <small>Tavern &amp; Pizzeria</small>
+      </div>
+    </div>
+  </header>
+
+  <section class="service" id="service"></section>
+  <div id="promo"></div>
+  <div class="search"><input type="text" id="q" placeholder="Tìm món… (vd: pizza, carbonara, bia)" /></div>
+  <nav class="cats" id="cats"></nav>
+  <main class="menu" id="menu"></main>
+
+  <button class="btn ghost mybtn hidden" id="mybtn">🧾 Đơn của tôi</button>
+  <div class="cartbar hidden" id="cartbar">
+    <div class="count" id="cartCount">0</div>
+    <div>
+      <div class="sum" id="cartSum">0đ</div>
+      <div style="font-size:12px;opacity:.75">Xem giỏ hàng</div>
+    </div>
+    <button class="btn">Đặt món →</button>
+  </div>
+  <div id="modal"></div>
+  <div id="print"></div>
+
+  <script type="module" src="js/customer.js"></script>
+</body>
+</html>
